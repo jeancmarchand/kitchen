@@ -1172,7 +1172,11 @@ function renderGroceryItemsList(){
       await supabaseClient.from('grocery_items').update({ checked }).eq('id', id);
       const item = groceryItems.find(i => i.id === id);
       if (item) item.checked = checked;
-      cb.closest('.gy-item').classList.toggle('checked', checked);
+      if (hideCompleted){
+        renderGroceryItemsList();
+      } else {
+        cb.closest('.gy-item').classList.toggle('checked', checked);
+      }
     };
   });
 }
