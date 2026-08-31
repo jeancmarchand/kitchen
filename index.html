@@ -1095,6 +1095,8 @@ async function loadGroceryData(){
   standingItems = si.data || [];
 }
 
+let hideCompleted = false;
+
 async function renderGrocery(){
   const wrap = document.getElementById('groceryWrap');
   wrap.innerHTML = '<div class="empty" style="display:block;">Loading…</div>';
@@ -1103,6 +1105,9 @@ async function renderGrocery(){
 
   let html = `<button class="gen-btn" id="genListBtn">${groceryItems.length ? "Regenerate list from this week's plan" : "Generate list from this week's plan"}</button>`;
   html += `<div class="gy-add-row"><input id="manualAdd" placeholder="Add an item…" /><button id="manualAddBtn">Add</button></div>`;
+  html += `<label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-soft); margin-bottom:14px;">
+    <input type="checkbox" id="hideCompletedToggle" ${hideCompleted ? 'checked' : ''} /> Hide completed items
+  </label>`;
   html += '<div id="groceryList"></div>';
   html += `<div class="gy-section-title">Standing items (added every week)</div>
     <div id="standingList"></div>
@@ -1115,6 +1120,10 @@ async function renderGrocery(){
   document.getElementById('genListBtn').onclick = generateGroceryList;
   document.getElementById('manualAddBtn').onclick = addManualItem;
   document.getElementById('standingAddBtn').onclick = addStandingItem;
+  document.getElementById('hideCompletedToggle').onchange = (e) => {
+    hideCompleted = e.target.checked;
+    renderGroceryItemsList();
+  };
 }
 
 function renderGroceryItemsList(){
@@ -1123,8 +1132,13 @@ function renderGroceryItemsList(){
     list.innerHTML = '<p style="color:var(--ink-soft);font-size:14px;">No list yet — generate one from this week\'s meal plan, or add items manually above.</p>';
     return;
   }
+  const visibleItems = hideCompleted ? groceryItems.filter(i => !i.checked) : groceryItems;
+  if (!visibleItems.length){
+    list.innerHTML = '<p style="color:var(--ink-soft);font-size:14px;">Everything\'s checked off. 🎉</p>';
+    return;
+  }
   const byCategory = {};
-  groceryItems.forEach(item => {
+  visibleItems.forEach(item => {
     const cat = item.category || 'Baking & cooking';
     if (!byCategory[cat]) byCategory[cat] = [];
     byCategory[cat].push(item);
