@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jean's Recipes</title>
+<title>Marchand Sanchez Meal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -429,6 +429,28 @@
     margin-bottom: 22px;
     font-size: 14px;
   }
+  .edit-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .edit-row label{
+    display:flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .edit-row select{
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--paper-card);
+    color: var(--ink);
+  }
   .stepper{
     display:flex;
     align-items:center;
@@ -533,7 +555,7 @@
 <body>
 
 <header class="top">
-  <h1>Jean's Recipes</h1>
+  <h1>Marchand Sanchez Meal Planner</h1>
   <p>Recipe box &amp; meal plan — tap the flag to include a recipe in weekly planning.</p>
 </header>
 
@@ -662,7 +684,8 @@ function getSeasonForDate(date){
 function getWeekStart(d){
   const date = new Date(d);
   date.setHours(0,0,0,0);
-  date.setDate(date.getDate() - date.getDay());
+  const offset = (date.getDay() + 1) % 7; // days since most recent Saturday
+  date.setDate(date.getDate() - offset);
   return date;
 }
 
@@ -933,7 +956,7 @@ async function renderPlanner(){
 
     html += `<div class="day-card">
       <div class="day-head">
-        <span class="day-name">${DAY_NAMES[i]} ${dayDate.getDate()}</span>
+        <span class="day-name">${DAY_NAMES[dayDate.getDay()]} ${dayDate.getDate()}</span>
         ${hint ? `<span class="day-hint">${hint} day</span>` : ''}
         ${skippedReason ? `<span class="day-hint">${skippedReason}</span>` : ''}
       </div>`;
@@ -946,7 +969,7 @@ async function renderPlanner(){
       </div>`;
     }
 
-    ['Breakfast','Lunch','Dinner','HealthySnack','SweetSnack'].forEach(slot => {
+    ['Breakfast','Lunch','SweetSnack','HealthySnack','Dinner'].forEach(slot => {
       if (!slots.includes(slot)) return;
       const entry = plannerEntries.find(e => e.day_index === i && e.meal_type === slot);
       let label = '<span class="meal-name empty">Nothing planned</span>';
@@ -1185,7 +1208,9 @@ async function generateGroceryList(){
     if (entry.recipe_id){
       const recipe = RECIPES.find(r => r.id === entry.recipe_id);
       if (recipe){
-        const dayLabel = DAY_NAMES[entry.day_index].slice(0,3);
+        const entryDate = new Date(currentWeekStart);
+        entryDate.setDate(entryDate.getDate() + entry.day_index);
+        const dayLabel = DAY_NAMES[entryDate.getDay()].slice(0,3);
         recipe.ingredients.forEach(ing => {
           const amtText = (ing.amount !== null && ing.amount !== undefined) ? `${ing.amount}${ing.unit ? ' ' + ing.unit : ''}` : '';
           candidates.push({ name: ing.name, amount: ing.amount, unit: ing.unit || '', amtText, sourceLabel: `${recipe.title} (${dayLabel})` });
@@ -1375,10 +1400,38 @@ function openDetail(r){
 
   function render(){
     const map = ingredientMap();
+    const dayTagValue = r.tags.includes('Weekday') ? 'Weekday' : r.tags.includes('Weekend') ? 'Weekend' : 'Both';
+    const seasonTagValue = r.tags.includes('Summer') ? 'Summer' : r.tags.includes('Winter') ? 'Winter' : 'All';
     detail.innerHTML = `
       <button class="back" id="backBtn">← Back to recipes</button>
       <h2>${r.title}</h2>
       <p class="desc">${r.description}</p>
+
+      <div class="section-title">Meal planning</div>
+      <div class="edit-row">
+        <label>Meal type
+          <select id="editMealType">
+            ${['Breakfast','Lunch','Dinner','Snack'].map(t => `<option value="${t}" ${r.mealType===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </label>
+        ${r.mealType === 'Snack' ? `
+        <label>Snack type
+          <select id="editSnackType">
+            ${['Healthy','Sweet'].map(t => `<option value="${t}" ${r.snackType===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </label>` : ''}
+        <label>Day
+          <select id="editDayType">
+            ${['Both','Weekday','Weekend'].map(t => `<option value="${t}" ${dayTagValue===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </label>
+        <label>Season
+          <select id="editSeason">
+            ${['All','Summer','Winter'].map(t => `<option value="${t}" ${seasonTagValue===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+
       <div class="servings-row" style="${r.ingredients.some(i => i.amount !== null) ? '' : 'display:none;'}">
         <span>Servings</span>
         <div class="stepper">
@@ -1423,10 +1476,41 @@ function openDetail(r){
     detail.querySelector('#decS').onclick = () => { if (servings > 1) { servings--; render(); } };
     detail.querySelector('#incS').onclick = () => { servings++; render(); };
 
+    detail.querySelector('#editMealType').onchange = (e) => saveRecipeAttributes({ mealType: e.target.value });
+    const snackSel = detail.querySelector('#editSnackType');
+    if (snackSel) snackSel.onchange = (e) => saveRecipeAttributes({ snackType: e.target.value });
+    detail.querySelector('#editDayType').onchange = (e) => saveRecipeAttributes({ dayType: e.target.value });
+    detail.querySelector('#editSeason').onchange = (e) => saveRecipeAttributes({ season: e.target.value });
+
     detail.querySelectorAll('.timerBtn').forEach(btn => {
       const idx = btn.dataset.step;
       btn.onclick = () => toggleTimer(idx, r.steps[idx].timer);
     });
+  }
+
+  async function saveRecipeAttributes(changes){
+    if (changes.mealType) r.mealType = changes.mealType;
+    if (changes.snackType) r.snackType = changes.snackType;
+    if (changes.dayType !== undefined){
+      r.tags = r.tags.filter(t => t !== 'Weekday' && t !== 'Weekend');
+      if (changes.dayType !== 'Both') r.tags.push(changes.dayType);
+    }
+    if (changes.season !== undefined){
+      r.tags = r.tags.filter(t => t !== 'Summer' && t !== 'Winter');
+      if (changes.season !== 'All') r.tags.push(changes.season);
+    }
+    const idx = RECIPES.findIndex(x => x.id === r.id);
+    if (idx > -1) RECIPES[idx] = r;
+
+    await supabaseClient.from('recipes').update({
+      meal_type: r.mealType,
+      snack_type: r.snackType,
+      tags: r.tags
+    }).eq('id', r.id);
+
+    render();
+    renderChips();
+    renderGrid();
   }
 
   function toggleTimer(idx, seconds){
