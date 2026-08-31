@@ -48,6 +48,203 @@
     font-size: 15px;
   }
 
+  .tabs{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab{
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: none;
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab.active{
+    color: var(--ink);
+    border-bottom-color: var(--brick);
+    font-weight: 600;
+  }
+
+  .planner-wrap, .grocery-wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+  .week-nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .week-nav button{
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--paper-card);
+    cursor: pointer;
+  }
+  .week-nav .week-label{
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+  }
+  .day-card{
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .day-card .day-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .day-card .day-name{
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+  }
+  .day-card .day-hint{
+    font-size: 11px;
+    color: var(--brick);
+    background: var(--brick-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .day-card .meal-slot{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap: 10px;
+    padding: 6px 0;
+  }
+  .day-card .meal-slot .meal-name{
+    font-size: 14.5px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .day-card .meal-slot .meal-name.empty{
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .day-card .meal-slot button{
+    font-family: inherit;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+
+  .gen-btn{
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--sage);
+    background: var(--sage-soft);
+    color: #3C5240;
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+  .gy-add-row{
+    display:flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .gy-add-row input{
+    flex:1;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-card);
+  }
+  .gy-add-row button{
+    font-family: inherit;
+    font-size: 13px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--sage);
+    background: var(--sage-soft);
+    color: #3C5240;
+    cursor: pointer;
+  }
+  .gy-item{
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+  .gy-item.checked .gy-name{
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+  .gy-item-head{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .gy-item-head input[type="checkbox"]{
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+  }
+  .gy-name{
+    flex: 1;
+    font-size: 14.5px;
+  }
+  .gy-amount{
+    font-size: 13px;
+    color: var(--brick);
+    white-space: nowrap;
+  }
+  .gy-sources{
+    display:none;
+    margin: 8px 0 0 28px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .gy-item.expanded .gy-sources{ display:block; }
+  .gy-sources div{ padding: 2px 0; }
+  .gy-section-title{
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+    margin: 22px 0 12px;
+  }
+  .standing-row{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .standing-row button{
+    background:none;
+    border:none;
+    color: var(--brick);
+    cursor:pointer;
+    font-size: 13px;
+  }
+
   .controls{
     max-width: 720px;
     margin: 0 auto;
@@ -340,23 +537,43 @@
   <p>Recipe box &amp; meal plan — tap the flag to include a recipe in weekly planning.</p>
 </header>
 
-<div class="controls">
-  <input class="search" id="search" placeholder="Search recipes…" />
-  <div class="chip-group">
-    <div class="label">Meal type</div>
-    <div class="chips" id="mealTypeChips"></div>
+<nav class="tabs">
+  <button class="tab active" data-view="recipesView">Recipes</button>
+  <button class="tab" data-view="plannerView">Meal Plan</button>
+  <button class="tab" data-view="groceryView">Grocery List</button>
+</nav>
+
+<div id="recipesView" class="view">
+  <div class="controls">
+    <input class="search" id="search" placeholder="Search recipes…" />
+    <div class="chip-group">
+      <div class="label">Meal type</div>
+      <div class="chips" id="mealTypeChips"></div>
+    </div>
+    <div class="chip-group">
+      <div class="label">Tags</div>
+      <div class="chips" id="tagChips"></div>
+    </div>
   </div>
-  <div class="chip-group">
-    <div class="label">Tags</div>
-    <div class="chips" id="tagChips"></div>
-  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyState" style="display:none;">No recipes match. Try clearing filters.</div>
 </div>
 
-<div class="grid" id="grid"></div>
-<div class="empty" id="emptyState" style="display:none;">No recipes match. Try clearing filters.</div>
+<div id="plannerView" class="view" style="display:none;">
+  <div class="planner-wrap" id="plannerWrap"></div>
+</div>
+
+<div id="groceryView" class="view" style="display:none;">
+  <div class="grocery-wrap" id="groceryWrap"></div>
+</div>
 
 <div class="overlay" id="overlay">
   <div class="detail" id="detail"></div>
+</div>
+
+<div class="overlay" id="pickerOverlay">
+  <div class="detail" id="pickerDetail"></div>
 </div>
 
 <script>
@@ -378,7 +595,8 @@ function rowToRecipe(row){
     baseServings: row.base_servings,
     ingredients: row.ingredients || [],
     steps: row.steps || [],
-    notes: row.notes || ""
+    notes: row.notes || "",
+    snackType: row.snack_type || null
   };
 }
 
@@ -399,6 +617,628 @@ async function loadRecipes(){
 async function setMealPlanFlag(id, value){
   const { error } = await supabaseClient.from('recipes').update({ in_meal_plan: value }).eq('id', id);
   if (error) console.error('Failed to save meal plan flag:', error);
+}
+
+// ---------- CALENDAR ----------
+
+const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+const ONTARIO_HOLIDAYS = [
+  "2026-01-01","2026-02-16","2026-04-03","2026-05-18","2026-07-01","2026-08-03",
+  "2026-09-07","2026-10-12","2026-11-11","2026-12-25","2026-12-26",
+  "2027-01-01","2027-02-15","2027-03-26","2027-03-29","2027-05-24","2027-07-01"
+];
+
+const TDSB_PA_DAYS = [
+  "2025-09-26","2025-10-10","2025-11-14","2026-01-16","2026-02-13","2026-06-05","2026-06-26",
+  "2026-09-02","2026-09-03","2026-11-20","2027-01-15","2027-02-12","2027-06-04","2027-06-30"
+];
+
+const TDSB_SCHOOL_BREAKS = [
+  { start: "2025-12-22", end: "2026-01-02" },
+  { start: "2026-03-16", end: "2026-03-20" },
+  { start: "2026-06-29", end: "2026-09-04" },
+  { start: "2026-12-21", end: "2027-01-01" },
+  { start: "2027-03-15", end: "2027-03-19" }
+];
+
+function fmtDate(d){ return d.toISOString().slice(0,10); }
+
+function isHoliday(iso){ return ONTARIO_HOLIDAYS.includes(iso); }
+
+function isPaDayOrBreak(iso){
+  if (TDSB_PA_DAYS.includes(iso)) return true;
+  const d = new Date(iso + "T12:00:00");
+  return TDSB_SCHOOL_BREAKS.some(b => d >= new Date(b.start + "T12:00:00") && d <= new Date(b.end + "T12:00:00"));
+}
+
+function getSeasonForDate(date){
+  const m = date.getMonth() + 1;
+  if (m >= 5 && m <= 9) return "Summer";
+  if (m >= 11 || m <= 3) return "Winter";
+  return "Crossover";
+}
+
+function getWeekStart(d){
+  const date = new Date(d);
+  date.setHours(0,0,0,0);
+  date.setDate(date.getDate() - date.getDay());
+  return date;
+}
+
+function fmtWeekLabel(weekStart){
+  const end = new Date(weekStart);
+  end.setDate(end.getDate() + 6);
+  const opts = { month: 'short', day: 'numeric' };
+  return `${weekStart.toLocaleDateString('en-US', opts)} – ${end.toLocaleDateString('en-US', opts)}`;
+}
+
+// ---------- GROCERY CATEGORIES ----------
+
+const GROCERY_CATEGORIES = [
+  "Cereal & breakfast", "Dairy", "Sweet snacks & cookies", "Beverages",
+  "Baking & cooking", "Pasta, rice & beans", "Canned food", "Salty snacks",
+  "Health & beauty", "Household", "Fruits", "Vegetables",
+  "Meat & fish", "Sauces & condiments", "Bakery", "Eggs", "Deli", "Frozen"
+];
+
+const ALWAYS_ADD = ["Banana", "Milk", "Kefir", "Butter", "Apple juice", "Chips", "Cookies"];
+
+const INGREDIENT_CATEGORY_MAP = {
+  "Cereal": "Cereal & breakfast", "Granola": "Cereal & breakfast", "Hotcake flour": "Cereal & breakfast",
+  "Waffles": "Cereal & breakfast", "Waffle": "Cereal & breakfast", "Bear paws": "Sweet snacks & cookies",
+  "Mini Oreo": "Sweet snacks & cookies", "Pikachu cookie": "Sweet snacks & cookies",
+  "Mini cookies": "Sweet snacks & cookies", "Mini breton": "Sweet snacks & cookies", "Cookies": "Sweet snacks & cookies",
+  "Milk": "Dairy", "Yogurt": "Dairy", "Feta cheese": "Dairy", "Parmesan": "Dairy", "Emmental": "Dairy",
+  "Heavy cream": "Dairy", "Cream cheese": "Dairy", "Shredded cheese": "Dairy", "Sour cream": "Dairy",
+  "Kefir": "Dairy", "Butter": "Dairy", "Whipping cream": "Dairy", "Cheddar": "Dairy",
+  "Apple juice": "Beverages", "White wine": "Baking & cooking", "Sherry": "Baking & cooking", "Mirin": "Baking & cooking",
+  "Olive oil": "Baking & cooking", "Sesame oil": "Baking & cooking", "Honey": "Baking & cooking", "Oil": "Baking & cooking",
+  "Sugar": "Baking & cooking", "Panko": "Baking & cooking", "Flour": "Baking & cooking", "Cornstarch": "Baking & cooking",
+  "Corn starch": "Baking & cooking", "Cornflour": "Baking & cooking",
+  "Pasta": "Pasta, rice & beans", "Shell pasta": "Pasta, rice & beans", "Soup pasta": "Pasta, rice & beans",
+  "Ravioles": "Pasta, rice & beans", "Noodles": "Pasta, rice & beans", "Rice": "Pasta, rice & beans", "Orzo": "Pasta, rice & beans",
+  "Beans": "Pasta, rice & beans", "Chickpeas": "Pasta, rice & beans", "Black beans": "Pasta, rice & beans",
+  "Diced tomato can": "Canned food", "Bolognaise sauce": "Canned food", "Tomato paste": "Canned food",
+  "Beef broth": "Canned food", "Chicken broth": "Canned food", "Coconut milk": "Canned food", "Pumpkin pur": "Canned food",
+  "Chips": "Salty snacks", "Tostadas": "Salty snacks", "Nuts": "Salty snacks",
+  "Apple": "Fruits", "Grapes": "Fruits", "Mandarin": "Fruits", "Orange": "Fruits", "Lemon": "Fruits",
+  "Mango": "Fruits", "Cantaloupe": "Fruits", "Watermelon": "Fruits", "Avocado": "Fruits",
+  "Berry": "Fruits", "Banana": "Fruits", "Lime": "Fruits",
+  "Lettuce": "Vegetables", "Cherry tomato": "Vegetables", "Tomatoes": "Vegetables", "Tomato": "Vegetables",
+  "Cucumber": "Vegetables", "Zucchini": "Vegetables", "Carrots": "Vegetables", "Carrot": "Vegetables",
+  "Potatoes": "Vegetables", "Potato": "Vegetables", "Onion": "Vegetables", "Garlic": "Vegetables",
+  "Scallion": "Vegetables", "Mushroom": "Vegetables", "Leek": "Vegetables", "Broccoli": "Vegetables",
+  "Parsley": "Vegetables", "Cilantro": "Vegetables", "Bell pepper": "Vegetables", "Green onions": "Vegetables",
+  "Corn": "Vegetables", "Asparagus": "Vegetables", "Shallot": "Vegetables", "Chayote": "Vegetables",
+  "Jalape": "Vegetables", "Ginger": "Vegetables",
+  "Chicken": "Meat & fish", "Beef": "Meat & fish", "Ground beef": "Meat & fish", "Steak": "Meat & fish",
+  "Pork chops": "Meat & fish", "Pork loin": "Meat & fish", "Sausage": "Meat & fish", "Salmon": "Meat & fish",
+  "Bacon": "Meat & fish", "Ham": "Meat & fish", "Pepperoni": "Meat & fish", "Mince": "Meat & fish",
+  "Mayonnaise": "Sauces & condiments", "Mustard": "Sauces & condiments", "Ketchup": "Sauces & condiments",
+  "Pizza sauce": "Sauces & condiments", "Hoisin sauce": "Sauces & condiments", "Soy sauce": "Sauces & condiments",
+  "Balsamic vinegar": "Sauces & condiments", "Vinegar": "Sauces & condiments", "Maple syrup": "Sauces & condiments",
+  "Fig jam": "Sauces & condiments", "Jam": "Sauces & condiments", "BBQ sauce": "Sauces & condiments",
+  "Bread": "Bakery", "Sandwich bread": "Bakery", "Hot dog bun": "Bakery", "Tortilla": "Bakery",
+  "Croissant": "Bakery", "Pâte": "Bakery", "Pate": "Bakery",
+  "Egg": "Eggs",
+  "Prosciutto": "Deli",
+  "Frozen green peas": "Frozen", "Frozen peas": "Frozen", "French fries": "Frozen",
+  "Toasted sesame seeds": "Baking & cooking", "Sesame seeds": "Baking & cooking", "Cajun seasoning": "Baking & cooking",
+  "Laurel": "Baking & cooking", "Sage": "Baking & cooking", "Thyme": "Baking & cooking", "Paprika": "Baking & cooking",
+  "Red pepper flakes": "Baking & cooking", "Chilli flakes": "Baking & cooking", "Chili flakes": "Baking & cooking",
+  "Cumin": "Baking & cooking", "Coriander": "Baking & cooking", "Turmeric": "Baking & cooking", "Garam masala": "Baking & cooking",
+  "Nutmeg": "Baking & cooking", "Salt": "Baking & cooking", "Pepper": "Baking & cooking"
+};
+
+function categorizeIngredient(name){
+  const clean = name.trim();
+  if (INGREDIENT_CATEGORY_MAP[clean]) return INGREDIENT_CATEGORY_MAP[clean];
+  const lower = clean.toLowerCase();
+  for (const key in INGREDIENT_CATEGORY_MAP){
+    if (lower.includes(key.toLowerCase())) return INGREDIENT_CATEGORY_MAP[key];
+  }
+  return "Baking & cooking";
+}
+
+// ---------- RECIPE POOLS ----------
+
+function filterBySeason(pool, season){
+  if (season === "Crossover") return pool;
+  if (season === "Summer") return pool.filter(r => !r.tags.includes("Winter"));
+  if (season === "Winter") return pool.filter(r => !r.tags.includes("Summer"));
+  return pool;
+}
+
+function filterByDayType(pool, dayType){
+  return pool.filter(r => {
+    const hasWD = r.tags.includes("Weekday");
+    const hasWE = r.tags.includes("Weekend");
+    if (!hasWD && !hasWE) return true;
+    return dayType === 'Weekday' ? hasWD : hasWE;
+  });
+}
+
+function getPool(mealType, dayType, season, snackType){
+  let pool = RECIPES.filter(r => r.inMealPlan && r.mealType === mealType);
+  if (mealType === 'Snack') pool = pool.filter(r => r.snackType === snackType);
+  pool = filterByDayType(pool, dayType);
+  pool = filterBySeason(pool, season);
+  return pool;
+}
+
+const QUICK_DINNER_IDS = ["pasta-red-sauce","pasta-carbonara-ish","ravioles-red-sauce","hoisin-garlic-noodles","sopa-de-pasta","pizzita"];
+
+function pickWeighted(pool, usedThisWeek, recentIds){
+  if (!pool.length) return null;
+  let candidates = pool.filter(r => !usedThisWeek.has(r.id));
+  if (!candidates.length) candidates = pool;
+  let preferred = candidates.filter(r => !recentIds.has(r.id));
+  if (!preferred.length) preferred = candidates;
+  return preferred[Math.floor(Math.random() * preferred.length)];
+}
+
+// ---------- MEAL PLANNER ----------
+
+let currentWeekStart = getWeekStart(new Date());
+let plannerEntries = [];
+let specialDaysMap = {}; // iso -> {pizza_day, cedric_hot_lunch, nina_hot_lunch}
+
+async function loadPlannerEntries(){
+  const ws = fmtDate(currentWeekStart);
+  const { data, error } = await supabaseClient.from('meal_plan').select('*').eq('week_start', ws);
+  if (error){ console.error(error); plannerEntries = []; return; }
+  plannerEntries = data;
+}
+
+async function loadSpecialDays(){
+  const start = fmtDate(currentWeekStart);
+  const end = new Date(currentWeekStart); end.setDate(end.getDate() + 6);
+  const { data, error } = await supabaseClient.from('special_days').select('*').gte('date', start).lte('date', fmtDate(end));
+  specialDaysMap = {};
+  if (!error){ (data || []).forEach(row => { specialDaysMap[row.date] = row; }); }
+}
+
+function dayApplicableMeals(iso, dayDate){
+  const holiday = isHoliday(iso);
+  const weekend = dayDate.getDay() === 0 || dayDate.getDay() === 6;
+  const treatAsWeekend = weekend || holiday;
+  const isPA = isPaDayOrBreak(iso) && !treatAsWeekend;
+  if (treatAsWeekend) return { dayType: 'Weekend', slots: ['Breakfast','Dinner'], skippedReason: holiday ? 'Holiday' : null };
+  if (isPA) return { dayType: 'Weekday', slots: ['Breakfast','Dinner'], skippedReason: 'PA Day / school break' };
+  return { dayType: 'Weekday', slots: ['Breakfast','Lunch','Dinner','HealthySnack','SweetSnack'], skippedReason: null };
+}
+
+async function getRecentRecipeIds(mealType, beforeWeekStart, weeks){
+  const start = new Date(beforeWeekStart); start.setDate(start.getDate() - (7 * weeks));
+  const { data } = await supabaseClient.from('meal_plan').select('recipe_id, meal_type, week_start')
+    .eq('meal_type', mealType).gte('week_start', fmtDate(start)).lt('week_start', fmtDate(beforeWeekStart));
+  const ids = new Set();
+  (data || []).forEach(r => { if (r.recipe_id) ids.add(r.recipe_id); });
+  return ids;
+}
+
+async function generateWeek(){
+  const ws = fmtDate(currentWeekStart);
+  await loadSpecialDays();
+
+  const recentDinner = await getRecentRecipeIds('Dinner', currentWeekStart, 2);
+  const recentBreakfast = await getRecentRecipeIds('Breakfast', currentWeekStart, 2);
+  const recentLunch = await getRecentRecipeIds('Lunch', currentWeekStart, 2);
+  const recentHealthy = await getRecentRecipeIds('HealthySnack', currentWeekStart, 2);
+  const recentSweet = await getRecentRecipeIds('SweetSnack', currentWeekStart, 2);
+
+  const usedBreakfast = new Set(), usedLunch = new Set(), usedDinner = new Set(), usedHealthy = new Set(), usedSweet = new Set();
+  const newEntries = [];
+
+  for (let i = 0; i < 7; i++){
+    const dayDate = new Date(currentWeekStart);
+    dayDate.setDate(dayDate.getDate() + i);
+    const iso = fmtDate(dayDate);
+    const season = getSeasonForDate(dayDate);
+    const { dayType, slots } = dayApplicableMeals(iso, dayDate);
+    const special = specialDaysMap[iso] || {};
+
+    if (slots.includes('Breakfast')){
+      const pool = getPool('Breakfast', dayType, season, null);
+      const pick = pickWeighted(pool, usedBreakfast, recentBreakfast);
+      if (pick) usedBreakfast.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'Breakfast', recipe_id: pick ? pick.id : null, custom_title: pick ? null : null });
+    }
+
+    if (slots.includes('Lunch')){
+      if (special.pizza_day){
+        newEntries.push({ week_start: ws, day_index: i, meal_type: 'Lunch', recipe_id: null, custom_title: 'Pizza Day' });
+      } else if (special.cedric_hot_lunch && special.nina_hot_lunch){
+        newEntries.push({ week_start: ws, day_index: i, meal_type: 'Lunch', recipe_id: null, custom_title: 'Hot lunch (both)' });
+      } else {
+        const pool = getPool('Lunch', dayType, season, null);
+        const pick = pickWeighted(pool, usedLunch, recentLunch);
+        if (pick) usedLunch.add(pick.id);
+        let label = null;
+        if (special.cedric_hot_lunch) label = `${pick ? pick.title : ''} (Nina) · Hot lunch (Cedric)`;
+        else if (special.nina_hot_lunch) label = `${pick ? pick.title : ''} (Cedric) · Hot lunch (Nina)`;
+        newEntries.push({ week_start: ws, day_index: i, meal_type: 'Lunch', recipe_id: (special.cedric_hot_lunch || special.nina_hot_lunch) ? null : (pick ? pick.id : null), custom_title: label });
+      }
+    }
+
+    if (slots.includes('HealthySnack')){
+      const pool = getPool('Snack', dayType, season, 'Healthy');
+      const pick = pickWeighted(pool, usedHealthy, recentHealthy);
+      if (pick) usedHealthy.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'HealthySnack', recipe_id: pick ? pick.id : null, custom_title: null });
+    }
+    if (slots.includes('SweetSnack')){
+      const pool = getPool('Snack', dayType, season, 'Sweet');
+      const pick = pickWeighted(pool, usedSweet, recentSweet);
+      if (pick) usedSweet.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'SweetSnack', recipe_id: pick ? pick.id : null, custom_title: null });
+    }
+
+    // Dinner
+    const dow = dayDate.getDay();
+    if (dayType === 'Weekend' || slots.length === 2){
+      // weekend or PA/holiday day — random weekend-or-weekday dinner pool matching dayType
+      const pool = getPool('Dinner', dayType, season, null).filter(r => r.id !== 'goodfood');
+      const pick = pickWeighted(pool, usedDinner, recentDinner);
+      if (pick) usedDinner.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'Dinner', recipe_id: pick ? pick.id : null, custom_title: null });
+    } else if (dow === 2 || dow === 3){
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'Dinner', recipe_id: 'goodfood', custom_title: null });
+    } else if (dow === 4){
+      let pool = RECIPES.filter(r => QUICK_DINNER_IDS.includes(r.id) && r.inMealPlan);
+      pool = filterBySeason(pool, season);
+      if (!pool.length) pool = getPool('Dinner', 'Weekday', season, null).filter(r => r.id !== 'goodfood');
+      const pick = pickWeighted(pool, usedDinner, recentDinner);
+      if (pick) usedDinner.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'Dinner', recipe_id: pick ? pick.id : null, custom_title: null });
+    } else {
+      const pool = getPool('Dinner', 'Weekday', season, null).filter(r => r.id !== 'goodfood');
+      const pick = pickWeighted(pool, usedDinner, recentDinner);
+      if (pick) usedDinner.add(pick.id);
+      newEntries.push({ week_start: ws, day_index: i, meal_type: 'Dinner', recipe_id: pick ? pick.id : null, custom_title: null });
+    }
+  }
+
+  await supabaseClient.from('meal_plan').delete().eq('week_start', ws);
+  await supabaseClient.from('meal_plan').insert(newEntries);
+  await renderPlanner();
+}
+
+const SLOT_LABELS = { Breakfast: 'Breakfast', Lunch: 'Lunch', Dinner: 'Dinner', HealthySnack: 'Healthy snack', SweetSnack: 'Sweet snack' };
+
+async function renderPlanner(){
+  const wrap = document.getElementById('plannerWrap');
+  wrap.innerHTML = '<div class="empty" style="display:block;">Loading…</div>';
+  await loadPlannerEntries();
+  await loadSpecialDays();
+
+  let html = `
+    <div class="week-nav">
+      <button id="prevWeek">← Prev</button>
+      <span class="week-label">${fmtWeekLabel(currentWeekStart)}</span>
+      <button id="nextWeek">Next →</button>
+    </div>
+    <button class="gen-btn" id="genWeekBtn">${plannerEntries.length ? 'Regenerate this week' : 'Generate this week'}</button>
+  `;
+
+  for (let i = 0; i < 7; i++){
+    const dayDate = new Date(currentWeekStart);
+    dayDate.setDate(dayDate.getDate() + i);
+    const iso = fmtDate(dayDate);
+    const { dayType, slots, skippedReason } = dayApplicableMeals(iso, dayDate);
+    const dow = dayDate.getDay();
+    const hint = (dayType === 'Weekday' && !skippedReason) ? (dow===2||dow===3 ? 'Goodfood' : dow===4 ? 'Quick meal' : null) : null;
+    const special = specialDaysMap[iso] || {};
+
+    html += `<div class="day-card">
+      <div class="day-head">
+        <span class="day-name">${DAY_NAMES[i]} ${dayDate.getDate()}</span>
+        ${hint ? `<span class="day-hint">${hint} day</span>` : ''}
+        ${skippedReason ? `<span class="day-hint">${skippedReason}</span>` : ''}
+      </div>`;
+
+    if (dayType === 'Weekday' && !skippedReason){
+      html += `<div style="display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;">
+        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" data-special="pizza_day" data-date="${iso}" ${special.pizza_day?'checked':''}/> Pizza day</label>
+        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" data-special="cedric_hot_lunch" data-date="${iso}" ${special.cedric_hot_lunch?'checked':''}/> Cedric hot lunch</label>
+        <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" data-special="nina_hot_lunch" data-date="${iso}" ${special.nina_hot_lunch?'checked':''}/> Nina hot lunch</label>
+      </div>`;
+    }
+
+    ['Breakfast','Lunch','Dinner','HealthySnack','SweetSnack'].forEach(slot => {
+      if (!slots.includes(slot)) return;
+      const entry = plannerEntries.find(e => e.day_index === i && e.meal_type === slot);
+      let label = '<span class="meal-name empty">Nothing planned</span>';
+      if (entry){
+        if (entry.recipe_id){
+          const recipe = RECIPES.find(r => r.id === entry.recipe_id);
+          label = `<span class="meal-name" data-recipe="${entry.recipe_id}">${recipe ? recipe.title : 'Recipe'}${entry.custom_title ? ' · ' + entry.custom_title : ''}</span>`;
+        } else {
+          label = `<span class="meal-name">${entry.custom_title || 'Not set'}</span>`;
+        }
+      }
+      html += `<div class="meal-slot">
+        <div><span style="font-size:11px;color:var(--ink-soft);display:block;">${SLOT_LABELS[slot]}</span>${label}</div>
+        <div><button data-day="${i}" data-slot="${slot}" class="pick-btn">${entry ? 'Swap' : 'Add'}</button></div>
+      </div>`;
+    });
+
+    html += `</div>`;
+  }
+
+  wrap.innerHTML = html;
+
+  document.getElementById('prevWeek').onclick = () => { currentWeekStart.setDate(currentWeekStart.getDate() - 7); renderPlanner(); };
+  document.getElementById('nextWeek').onclick = () => { currentWeekStart.setDate(currentWeekStart.getDate() + 7); renderPlanner(); };
+  document.getElementById('genWeekBtn').onclick = generateWeek;
+
+  wrap.querySelectorAll('.meal-name[data-recipe]').forEach(el => {
+    el.onclick = () => { const recipe = RECIPES.find(r => r.id === el.dataset.recipe); if (recipe) openDetail(recipe); };
+  });
+
+  wrap.querySelectorAll('.pick-btn').forEach(btn => {
+    btn.onclick = () => openRecipePicker(parseInt(btn.dataset.day), btn.dataset.slot);
+  });
+
+  wrap.querySelectorAll('[data-special]').forEach(cb => {
+    cb.onchange = async () => {
+      const date = cb.dataset.date;
+      const field = cb.dataset.special;
+      const existing = specialDaysMap[date] || { date };
+      existing[field] = cb.checked;
+      await supabaseClient.from('special_days').upsert(existing);
+      renderPlanner();
+    };
+  });
+}
+
+function openRecipePicker(dayIndex, slot){
+  const mealTypeMap = { Breakfast:'Breakfast', Lunch:'Lunch', Dinner:'Dinner', HealthySnack:'Snack', SweetSnack:'Snack' };
+  const snackType = slot === 'HealthySnack' ? 'Healthy' : slot === 'SweetSnack' ? 'Sweet' : null;
+  let pool = RECIPES.filter(r => r.inMealPlan && r.mealType === mealTypeMap[slot]);
+  if (snackType) pool = pool.filter(r => r.snackType === snackType);
+
+  const detail = document.getElementById('pickerDetail');
+  const pinned = slot === 'Dinner' ? [
+    { label: 'Good Food', recipeId: 'goodfood', custom: null },
+    { label: 'Leftover', recipeId: null, custom: 'Leftover' },
+    { label: 'Eat out', recipeId: null, custom: 'Eat out' }
+  ] : [];
+
+  detail.innerHTML = `
+    <button class="back" id="pickerBack">← Cancel</button>
+    <h2>Choose ${SLOT_LABELS[slot].toLowerCase()}</h2>
+    ${pinned.length ? `<div style="display:flex; gap:8px; margin-bottom:14px;">${pinned.map((p,idx) => `<button class="chip" data-pinned="${idx}">${p.label}</button>`).join('')}</div>` : ''}
+    <input class="search" id="pickerSearch" placeholder="Search…" style="margin-bottom:16px;" />
+    <div id="pickerList"></div>
+    <div class="section-title">Or use a custom entry</div>
+    <div class="gy-add-row">
+      <input id="pickerCustom" placeholder="e.g. Eating out" />
+      <button id="pickerCustomAdd">Set</button>
+    </div>
+  `;
+  function renderList(q){
+    const list = document.getElementById('pickerList');
+    const filtered = pool.filter(r => !q || r.title.toLowerCase().includes(q.toLowerCase()));
+    list.innerHTML = filtered.map(r => `<div class="standing-row" data-id="${r.id}" style="cursor:pointer;"><span>${r.title}</span></div>`).join('') || '<p style="color:var(--ink-soft);font-size:14px;">No matches.</p>';
+    list.querySelectorAll('[data-id]').forEach(row => {
+      row.onclick = async () => { await saveMealPlanEntry(dayIndex, slot, row.dataset.id, null); closePicker(); renderPlanner(); };
+    });
+  }
+  renderList('');
+  document.getElementById('pickerSearch').addEventListener('input', (e) => renderList(e.target.value));
+  document.getElementById('pickerBack').onclick = closePicker;
+  detail.querySelectorAll('[data-pinned]').forEach(btn => {
+    btn.onclick = async () => {
+      const p = pinned[parseInt(btn.dataset.pinned)];
+      await saveMealPlanEntry(dayIndex, slot, p.recipeId, p.custom);
+      closePicker(); renderPlanner();
+    };
+  });
+  document.getElementById('pickerCustomAdd').onclick = async () => {
+    const val = document.getElementById('pickerCustom').value.trim();
+    if (!val) return;
+    await saveMealPlanEntry(dayIndex, slot, null, val);
+    closePicker(); renderPlanner();
+  };
+  document.getElementById('pickerOverlay').classList.add('open');
+}
+
+function closePicker(){ document.getElementById('pickerOverlay').classList.remove('open'); }
+
+async function saveMealPlanEntry(dayIndex, slot, recipeId, customTitle){
+  const ws = fmtDate(currentWeekStart);
+  const existing = plannerEntries.find(e => e.day_index === dayIndex && e.meal_type === slot);
+  if (existing){
+    await supabaseClient.from('meal_plan').update({ recipe_id: recipeId, custom_title: customTitle }).eq('id', existing.id);
+  } else {
+    await supabaseClient.from('meal_plan').insert({ week_start: ws, day_index: dayIndex, meal_type: slot, recipe_id: recipeId, custom_title: customTitle });
+  }
+}
+
+// ---------- GROCERY LIST ----------
+
+let groceryItems = [];
+let standingItems = [];
+
+async function loadGroceryData(){
+  const ws = fmtDate(currentWeekStart);
+  const [gi, si] = await Promise.all([
+    supabaseClient.from('grocery_items').select('*').eq('week_start', ws).order('name'),
+    supabaseClient.from('standing_items').select('*').order('name')
+  ]);
+  groceryItems = gi.data || [];
+  standingItems = si.data || [];
+}
+
+async function renderGrocery(){
+  const wrap = document.getElementById('groceryWrap');
+  wrap.innerHTML = '<div class="empty" style="display:block;">Loading…</div>';
+  await loadPlannerEntries();
+  await loadGroceryData();
+
+  let html = `<button class="gen-btn" id="genListBtn">${groceryItems.length ? "Regenerate list from this week's plan" : "Generate list from this week's plan"}</button>`;
+  html += `<div class="gy-add-row"><input id="manualAdd" placeholder="Add an item…" /><button id="manualAddBtn">Add</button></div>`;
+  html += '<div id="groceryList"></div>';
+  html += `<div class="gy-section-title">Standing items (added every week)</div>
+    <div id="standingList"></div>
+    <div class="gy-add-row"><input id="standingAdd" placeholder="e.g. Milk, Eggs, Coffee" /><button id="standingAddBtn">Add</button></div>`;
+
+  wrap.innerHTML = html;
+  renderGroceryItemsList();
+  renderStandingList();
+
+  document.getElementById('genListBtn').onclick = generateGroceryList;
+  document.getElementById('manualAddBtn').onclick = addManualItem;
+  document.getElementById('standingAddBtn').onclick = addStandingItem;
+}
+
+function renderGroceryItemsList(){
+  const list = document.getElementById('groceryList');
+  if (!groceryItems.length){
+    list.innerHTML = '<p style="color:var(--ink-soft);font-size:14px;">No list yet — generate one from this week\'s meal plan, or add items manually above.</p>';
+    return;
+  }
+  const byCategory = {};
+  groceryItems.forEach(item => {
+    const cat = item.category || 'Baking & cooking';
+    if (!byCategory[cat]) byCategory[cat] = [];
+    byCategory[cat].push(item);
+  });
+  const orderedCats = GROCERY_CATEGORIES.filter(c => byCategory[c]);
+  Object.keys(byCategory).forEach(c => { if (!orderedCats.includes(c)) orderedCats.push(c); });
+
+  list.innerHTML = orderedCats.map(cat => `
+    <div class="gy-section-title">${cat}</div>
+    ${byCategory[cat].map(item => `
+      <div class="gy-item ${item.checked ? 'checked' : ''}" data-id="${item.id}">
+        <div class="gy-item-head">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} data-check="${item.id}" />
+          <span class="gy-name">${item.name}</span>
+          <span class="gy-amount">${item.amount || ''}</span>
+        </div>
+        <div class="gy-sources">
+          ${(item.sources || []).map(s => `<div>• ${s.label}${s.amount ? ' — ' + s.amount : ''}</div>`).join('')}
+        </div>
+      </div>
+    `).join('')}
+  `).join('');
+
+  list.querySelectorAll('.gy-item-head').forEach(head => {
+    head.addEventListener('click', (e) => { if (e.target.tagName === 'INPUT') return; head.closest('.gy-item').classList.toggle('expanded'); });
+  });
+  list.querySelectorAll('[data-check]').forEach(cb => {
+    cb.onclick = async (e) => {
+      e.stopPropagation();
+      const id = cb.dataset.check, checked = cb.checked;
+      await supabaseClient.from('grocery_items').update({ checked }).eq('id', id);
+      const item = groceryItems.find(i => i.id === id);
+      if (item) item.checked = checked;
+      cb.closest('.gy-item').classList.toggle('checked', checked);
+    };
+  });
+}
+
+function renderStandingList(){
+  const list = document.getElementById('standingList');
+  if (!standingItems.length){ list.innerHTML = '<p style="color:var(--ink-soft);font-size:14px;">No standing items yet.</p>'; return; }
+  list.innerHTML = standingItems.map(s => `
+    <div class="standing-row"><span>${s.name}${s.amount ? ' — ' + s.amount : ''}</span><button data-remove="${s.id}">Remove</button></div>
+  `).join('');
+  list.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.onclick = async () => {
+      await supabaseClient.from('standing_items').delete().eq('id', btn.dataset.remove);
+      standingItems = standingItems.filter(s => s.id !== btn.dataset.remove);
+      renderStandingList();
+    };
+  });
+}
+
+async function addStandingItem(){
+  const input = document.getElementById('standingAdd');
+  const name = input.value.trim();
+  if (!name) return;
+  const { data, error } = await supabaseClient.from('standing_items').insert({ name }).select();
+  if (!error && data){ standingItems.push(data[0]); renderStandingList(); }
+  input.value = '';
+}
+
+async function addManualItem(){
+  const input = document.getElementById('manualAdd');
+  const name = input.value.trim();
+  if (!name) return;
+  const ws = fmtDate(currentWeekStart);
+  const { data, error } = await supabaseClient.from('grocery_items').insert({
+    week_start: ws, name, amount: '', checked: false, category: categorizeIngredient(name),
+    sources: [{type:'manual', label:'Manually added'}]
+  }).select();
+  if (!error && data){ groceryItems.push(data[0]); renderGroceryItemsList(); }
+  input.value = '';
+}
+
+async function generateGroceryList(){
+  const ws = fmtDate(currentWeekStart);
+  const candidates = [];
+
+  plannerEntries.forEach(entry => {
+    if (entry.recipe_id){
+      const recipe = RECIPES.find(r => r.id === entry.recipe_id);
+      if (recipe){
+        const dayLabel = DAY_NAMES[entry.day_index].slice(0,3);
+        recipe.ingredients.forEach(ing => {
+          const amtText = (ing.amount !== null && ing.amount !== undefined) ? `${ing.amount}${ing.unit ? ' ' + ing.unit : ''}` : '';
+          candidates.push({ name: ing.name, amount: ing.amount, unit: ing.unit || '', amtText, sourceLabel: `${recipe.title} (${dayLabel})` });
+        });
+      }
+    }
+  });
+
+  ALWAYS_ADD.forEach(name => {
+    candidates.push({ name, amount: null, unit: '', amtText: '', sourceLabel: 'Always on the list' });
+  });
+
+  standingItems.forEach(s => {
+    candidates.push({ name: s.name, amount: null, unit: '', amtText: s.amount || '', sourceLabel: 'Standing item' });
+  });
+
+  const prevWeekStart = new Date(currentWeekStart);
+  prevWeekStart.setDate(prevWeekStart.getDate() - 7);
+  const { data: prevItems } = await supabaseClient.from('grocery_items').select('*').eq('week_start', fmtDate(prevWeekStart)).eq('checked', false);
+  (prevItems || []).forEach(item => {
+    candidates.push({ name: item.name, amount: null, unit: '', amtText: item.amount || '', sourceLabel: 'Carried over from last week' });
+  });
+
+  const groups = {};
+  candidates.forEach(c => {
+    const key = c.name.trim().toLowerCase();
+    if (!groups[key]) groups[key] = { name: c.name, items: [] };
+    groups[key].items.push(c);
+  });
+
+  const newItems = Object.values(groups).map(g => {
+    const numeric = g.items.filter(i => i.amount !== null && i.unit);
+    const unitGroups = {};
+    numeric.forEach(i => { unitGroups[i.unit] = (unitGroups[i.unit] || 0) + i.amount; });
+    let totalText = Object.entries(unitGroups).map(([unit, amt]) => `${Math.round(amt*100)/100} ${unit}`).join(' + ');
+    const nonNumericTexts = g.items.filter(i => i.amount === null && i.amtText).map(i => i.amtText);
+    if (nonNumericTexts.length) totalText = [totalText, ...nonNumericTexts].filter(Boolean).join(' + ');
+    return {
+      week_start: ws, name: g.name, amount: totalText, checked: false,
+      category: categorizeIngredient(g.name),
+      sources: g.items.map(i => ({ type: 'auto', label: i.sourceLabel, amount: i.amtText || null }))
+    };
+  });
+
+  await supabaseClient.from('grocery_items').delete().eq('week_start', ws);
+  if (newItems.length){
+    const { data, error } = await supabaseClient.from('grocery_items').insert(newItems).select();
+    if (!error) groceryItems = data;
+  } else {
+    groceryItems = [];
+  }
+  renderGroceryItemsList();
+  document.getElementById('genListBtn').textContent = "Regenerate list from this week's plan";
 }
 
 const ICONS = {
@@ -626,6 +1466,18 @@ function closeDetail(){
 }
 
 document.getElementById('search').addEventListener('input', renderGrid);
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+    const view = document.getElementById(btn.dataset.view);
+    view.style.display = 'block';
+    if (btn.dataset.view === 'plannerView') renderPlanner();
+    if (btn.dataset.view === 'groceryView') renderGrocery();
+  };
+});
 
 loadRecipes();
 </script>
