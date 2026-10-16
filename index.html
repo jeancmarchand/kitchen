@@ -67,8 +67,8 @@
   .tab{
     flex: 1;
     font-family: 'Work Sans', sans-serif;
-    font-size: 13.5px;
-    padding: 9px 10px;
+    font-size: 12.5px;
+    padding: 9px 4px;
     border: none;
     background: none;
     border-radius: 999px;
@@ -558,22 +558,86 @@
     margin-top: 22px;
     white-space: pre-line;
   }
+
+  /* ---------- Today + Calendar ---------- */
+  :root{ --cedric:#F2C94C; --nina:#F48FB1; }
+  .page-wrap{ max-width:720px; margin:0 auto; padding:20px 20px 60px; }
+  .cal-wrap{ max-width:720px; margin:0 auto; padding:16px 8px 60px; }
+  @media (min-width:600px){ .cal-wrap{ padding:20px 20px 60px; } }
+  .today-date{ font-size:30px; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .today-sub{ color:var(--ink-soft); font-size:14px; margin-top:2px; }
+  .badges{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+  .badge{ font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:var(--paper-card); color:var(--ink); }
+  .badge.accent{ background:var(--brick); color:#16181C; border-color:var(--brick); }
+  .badge.warn{ border-color:var(--brick); color:var(--brick); }
+  .sect-h{ font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin:24px 0 10px; font-weight:600; }
+  .menu-card, .kid-card{ background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); padding:6px 14px; }
+  .menu-row{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .menu-row:last-child{ border-bottom:none; }
+  .menu-row .slot{ font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em; flex:0 0 96px; }
+  .menu-row .what{ flex:1; font-size:15px; }
+  .menu-row .what.link{ cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  .kid-card{ margin-bottom:10px; border-left-width:5px; }
+  .kid-card h3{ margin:8px 0 2px; font-size:15px; }
+  .kid-line{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; font-size:14.5px; border-top:1px solid var(--line); }
+  .kid-line:first-of-type{ border-top:none; }
+  .kid-line .when{ color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .kid-none{ color:var(--ink-soft); font-size:14px; padding:6px 0 8px; }
+  .cal-nav{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:0 4px; }
+  .cal-nav button{ font-family:inherit; font-size:13px; padding:6px 12px; border-radius:var(--radius); border:1px solid var(--line); background:var(--paper-card); color:var(--ink); cursor:pointer; }
+  .cal-nav .cal-title{ font-size:18px; font-weight:600; flex:1; text-align:center; }
+  .cal-legend{ display:flex; gap:16px; justify-content:center; font-size:12.5px; color:var(--ink-soft); margin-bottom:10px; }
+  .cal-legend i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; }
+  .cal-dow{ text-align:center; font-size:11px; color:var(--ink-soft); padding:4px 0; text-transform:uppercase; letter-spacing:0.04em; }
+  .cal-cell{ min-height:84px; background:var(--paper-card); border:1px solid var(--line); border-radius:8px; padding:3px; display:flex; flex-direction:column; gap:2px; overflow:hidden; cursor:pointer; }
+  .cal-cell.other{ background:transparent; border-color:transparent; cursor:default; }
+  .cal-cell.off{ background:#1B1D22; }
+  .cal-cell.today{ border-color:var(--brick); }
+  .cal-cell.sel{ box-shadow:0 0 0 2px var(--brick) inset; }
+  .cal-top{ display:flex; justify-content:space-between; align-items:center; }
+  .cal-num{ font-size:12px; font-weight:600; }
+  .cal-cell.other .cal-num{ color:var(--ink-soft); opacity:0.4; font-weight:400; }
+  .cal-cycle{ font-size:9px; font-weight:700; color:var(--brick); border:1px solid var(--brick); border-radius:4px; padding:0 3px; line-height:1.4; }
+  .cal-flag{ font-size:9px; line-height:1.15; color:var(--brick); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cal-flag.grey{ color:var(--ink-soft); }
+  .cal-time{ display:none; }
+  .cal-chip{ font-size:9px; line-height:1.25; padding:1px 2px; border-radius:4px; color:#16181C; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (min-width:600px){
+    .cal-cell{ min-height:110px; padding:5px; gap:3px; }
+    .cal-chip{ font-size:11px; padding:2px 5px; }
+    .cal-time{ display:inline; }
+    .cal-flag{ font-size:10.5px; }
+    .cal-cycle{ font-size:10.5px; padding:0 5px; }
+    .cal-num{ font-size:13px; }
+  }
+  .day-detail{ margin-top:16px; padding:0 8px; }
+  .day-detail h3{ margin:0 0 4px; font-size:18px; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <h1>Meal Plan & Grocery List</h1>
-  <p>Recipe box &amp; meal plan — tap the flag to include a recipe in weekly planning.</p>
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-view="recipesView">Recipes</button>
+  <button class="tab active" data-view="todayView">Today</button>
+  <button class="tab" data-view="calendarView">Calendar</button>
+  <button class="tab" data-view="recipesView">Recipes</button>
   <button class="tab" data-view="plannerView">Meal Plan</button>
-  <button class="tab" data-view="groceryView">Grocery List</button>
+  <button class="tab" data-view="groceryView">Grocery</button>
 </nav>
 
-<div id="recipesView" class="view">
+<div id="todayView" class="view">
+  <div class="page-wrap" id="todayWrap"></div>
+</div>
+
+<div id="calendarView" class="view" style="display:none;">
+  <div class="cal-wrap" id="calendarWrap"></div>
+</div>
+
+<div id="recipesView" class="view" style="display:none;">
   <div class="controls">
     <input class="search" id="search" placeholder="Search recipes…" />
     <div class="chip-group">
@@ -807,6 +871,232 @@ function pickWeighted(pool, usedThisWeek, recentIds){
   let preferred = candidates.filter(r => !recentIds.has(r.id));
   if (!preferred.length) preferred = candidates;
   return preferred[Math.floor(Math.random() * preferred.length)];
+}
+
+
+// ---------- KIDS, SCHOOL CYCLE, TODAY & CALENDAR ----------
+
+const KIDS = {
+  Cedric: {
+    color: '#F2C94C', swimCycleDay: 5,
+    activities: [
+      { dow: 2, time: '16:00', label: 'Coding' },
+      { dow: 3, time: '17:30', label: 'Gym' },
+      { dow: 4, time: '18:00', label: 'Pokemon' },
+      { dow: 6, time: '14:00', label: 'Basket' },
+      { dow: 6, time: '16:00', label: 'Karate' }
+    ]
+  },
+  Nina: {
+    color: '#F48FB1', swimCycleDay: 3,
+    activities: [
+      { dow: 4, time: '18:30', label: 'Girls Guide' }
+    ]
+  }
+};
+
+const HOLIDAY_NAMES = {
+  "2026-01-01":"New Year's Day","2026-02-16":"Family Day","2026-04-03":"Good Friday","2026-05-18":"Victoria Day",
+  "2026-07-01":"Canada Day","2026-08-03":"Civic Holiday","2026-09-07":"Labour Day","2026-10-12":"Thanksgiving",
+  "2026-11-11":"Remembrance Day","2026-12-25":"Christmas Day","2026-12-26":"Boxing Day",
+  "2027-01-01":"New Year's Day","2027-02-15":"Family Day","2027-03-26":"Good Friday","2027-03-29":"Easter Monday",
+  "2027-05-24":"Victoria Day","2027-07-01":"Canada Day"
+};
+// Listed as a holiday for meal planning, but schools are open (so it still counts in the 5-day cycle)
+const SCHOOL_OPEN_HOLIDAYS = ["2026-11-11"];
+
+// TDSB elementary 2026-27: first day Tue Sept 8, 2026; last day Tue June 29, 2027.
+// ASSUMPTION: Sept 8 is cycle Day 1, and the cycle advances on every school day
+// (skipping weekends, holidays, PA days and breaks). Change CYCLE_ANCHOR if this is off.
+const SCHOOL_FIRST_DAY = "2026-09-08";
+const SCHOOL_LAST_DAY = "2027-06-29";
+const CYCLE_ANCHOR = { date: "2026-09-08", day: 1 };
+
+function localISO(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function parseISO(iso){ return new Date(iso + "T12:00:00"); }
+
+function isSchoolDay(iso){
+  if (iso < SCHOOL_FIRST_DAY || iso > SCHOOL_LAST_DAY) return false;
+  const dow = parseISO(iso).getDay();
+  if (dow === 0 || dow === 6) return false;
+  if (isHoliday(iso) && !SCHOOL_OPEN_HOLIDAYS.includes(iso)) return false;
+  if (isPaDayOrBreak(iso)) return false;
+  return true;
+}
+
+const cycleCache = {};
+function getCycleDay(iso){
+  if (!isSchoolDay(iso)) return null;
+  if (cycleCache[iso]) return cycleCache[iso];
+  let count = 0;
+  const d = parseISO(CYCLE_ANCHOR.date), end = parseISO(iso);
+  while (d < end){ if (isSchoolDay(localISO(d))) count++; d.setDate(d.getDate() + 1); }
+  return (cycleCache[iso] = ((CYCLE_ANCHOR.day - 1 + count) % 5) + 1);
+}
+
+function schoolBreakFor(iso){
+  const d = parseISO(iso);
+  const b = TDSB_SCHOOL_BREAKS.find(b => d >= parseISO(b.start) && d <= parseISO(b.end));
+  if (!b) return null;
+  const len = (parseISO(b.end) - parseISO(b.start)) / 86400000;
+  if (len > 30) return 'Summer break';
+  const m = parseISO(b.start).getMonth();
+  return m === 11 || m === 0 ? 'Winter break' : 'March break';
+}
+
+function getDayInfo(iso){
+  const d = parseISO(iso), dow = d.getDay();
+  const weekend = dow === 0 || dow === 6;
+  const holidayName = isHoliday(iso) ? (HOLIDAY_NAMES[iso] || 'Holiday') : null;
+  const pa = TDSB_PA_DAYS.includes(iso);
+  const brk = pa ? null : schoolBreakFor(iso);
+  const schoolDay = isSchoolDay(iso);
+  const cycle = getCycleDay(iso);
+  const items = [];
+  Object.entries(KIDS).forEach(([kid, k]) => {
+    if (cycle && cycle === k.swimCycleDay) items.push({ kid, color: k.color, label: 'Swimming', time: null, school: true });
+    k.activities.filter(a => a.dow === dow).forEach(a => items.push({ kid, color: k.color, label: a.label, time: a.time, school: false }));
+  });
+  items.sort((a, b) => (b.school - a.school) || (a.time || '').localeCompare(b.time || ''));
+  return { iso, dow, weekend, holidayName, pa, brk, schoolDay, cycle, items };
+}
+
+function fmtTimeLong(t){
+  const [h, m] = t.split(':').map(Number);
+  return ((h % 12) || 12) + ':' + String(m).padStart(2,'0') + ' ' + (h >= 12 ? 'PM' : 'AM');
+}
+function fmtTimeShort(t){
+  const [h, m] = t.split(':').map(Number);
+  return ((h % 12) || 12) + (m ? ':' + String(m).padStart(2,'0') : '') + (h >= 12 ? 'p' : 'a');
+}
+
+function dayBadges(info){
+  const out = [];
+  if (info.cycle) out.push(`<span class="badge accent">Day ${info.cycle} of 5</span>`);
+  if (info.holidayName) out.push(`<span class="badge warn">${info.holidayName}${SCHOOL_OPEN_HOLIDAYS.includes(info.iso) ? ' (school open)' : ''}</span>`);
+  if (info.pa) out.push(`<span class="badge warn">PA Day</span>`);
+  if (info.brk) out.push(`<span class="badge warn">${info.brk}</span>`);
+  if (info.weekend) out.push(`<span class="badge">Weekend</span>`);
+  if (info.schoolDay) out.push(`<span class="badge">School day</span>`);
+  else if (!info.weekend && !info.holidayName && !info.pa && !info.brk) out.push(`<span class="badge">No school</span>`);
+  return out.join('');
+}
+
+function kidSectionsHTML(info){
+  return Object.entries(KIDS).map(([kid, k]) => {
+    const mine = info.items.filter(i => i.kid === kid);
+    const lines = mine.map(i => `<div class="kid-line"><span>${i.label}${i.school ? ' <span style="color:var(--ink-soft);font-size:12px;">· at school</span>' : ''}</span><span class="when">${i.time ? fmtTimeLong(i.time) : 'School day'}</span></div>`).join('');
+    return `<div class="kid-card" style="border-left-color:${k.color};">
+      <h3 style="color:${k.color};">${kid}</h3>
+      ${lines || '<div class="kid-none">Nothing scheduled</div>'}
+    </div>`;
+  }).join('');
+}
+
+// ----- TODAY -----
+const TODAY_SLOTS = ['Breakfast','Lunch','SweetSnack','HealthySnack','Dinner','Dessert'];
+
+async function renderToday(){
+  const wrap = document.getElementById('todayWrap');
+  const now = new Date();
+  const iso = localISO(now);
+  const info = getDayInfo(iso);
+  const dayIdx = (now.getDay() + 1) % 7; // weeks run Saturday -> Friday
+  const ws = fmtDate(getWeekStart(now));
+
+  wrap.innerHTML = `
+    <h2 class="today-date">${DAY_NAMES[now.getDay()]}</h2>
+    <div class="today-sub">${now.toLocaleDateString('en-CA', { month:'long', day:'numeric', year:'numeric' })}</div>
+    <div class="badges">${dayBadges(info)}</div>
+    <div class="sect-h">Menu</div>
+    <div id="todayMenu"><div class="empty" style="display:block;">Loading…</div></div>
+    <div class="sect-h">School &amp; activities</div>
+    ${kidSectionsHTML(info)}
+  `;
+
+  const { data, error } = await supabaseClient.from('meal_plan').select('*').eq('week_start', ws).eq('day_index', dayIdx);
+  const box = document.getElementById('todayMenu');
+  if (!box) return;
+  if (error){ box.innerHTML = `<div class="empty" style="display:block;">Couldn't load the menu: ${error.message}</div>`; return; }
+  const rows = TODAY_SLOTS.map(slot => {
+    const e = (data || []).find(x => x.meal_type === slot);
+    if (!e) return '';
+    const recipe = e.recipe_id ? RECIPES.find(r => r.id === e.recipe_id) : null;
+    const text = recipe ? recipe.title + (e.custom_title ? ' · ' + e.custom_title : '') : (e.custom_title || 'Recipe');
+    return `<div class="menu-row"><span class="slot">${SLOT_LABELS[slot]}</span><span class="what${recipe ? ' link' : ''}" ${recipe ? `data-recipe="${recipe.id}"` : ''}>${text}</span></div>`;
+  }).join('');
+  box.innerHTML = rows
+    ? `<div class="menu-card">${rows}</div>`
+    : `<div class="menu-card"><div class="kid-none" style="padding:12px 0;">Nothing planned for today yet. Generate the week in the Meal Plan tab.</div></div>`;
+  box.querySelectorAll('[data-recipe]').forEach(el => {
+    el.onclick = () => { const r = RECIPES.find(x => x.id === el.dataset.recipe); if (r) openDetail(r); };
+  });
+}
+
+// ----- CALENDAR -----
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), calSelected = localISO(new Date());
+
+function renderCalendar(){
+  const wrap = document.getElementById('calendarWrap');
+  const first = new Date(calYear, calMonth, 1);
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const weeks = Math.ceil((first.getDay() + daysInMonth) / 7);
+  const todayIso = localISO(new Date());
+
+  let html = `
+    <div class="cal-nav">
+      <button id="calPrev">←</button>
+      <div class="cal-title">${first.toLocaleDateString('en-CA', { month:'long', year:'numeric' })}</div>
+      <button id="calToday">Today</button>
+      <button id="calNext">→</button>
+    </div>
+    <div class="cal-legend">
+      ${Object.entries(KIDS).map(([n,k]) => `<span><i style="background:${k.color}"></i>${n}</span>`).join('')}
+      <span><i style="background:transparent;border:1px solid var(--brick)"></i>Cycle day</span>
+    </div>
+    <div class="cal-grid">
+      ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+  `;
+
+  for (let c = 0; c < weeks * 7; c++){
+    const d = new Date(calYear, calMonth, 1 - first.getDay() + c);
+    if (d.getMonth() !== calMonth){
+      html += `<div class="cal-cell other"><div class="cal-top"><span class="cal-num">${d.getDate()}</span></div></div>`;
+      continue;
+    }
+    const iso = localISO(d);
+    const info = getDayInfo(iso);
+    const off = !info.schoolDay;
+    const flag = info.holidayName ? `<div class="cal-flag">${info.holidayName}</div>`
+               : info.pa ? `<div class="cal-flag">PA day</div>`
+               : (info.brk && info.brk !== 'Summer break') ? `<div class="cal-flag grey">${info.brk}</div>` : '';
+    const chips = info.items.map(i => `<div class="cal-chip" style="background:${i.color}">${i.label}${i.time ? `<span class="cal-time"> ${fmtTimeShort(i.time)}</span>` : ''}</div>`).join('');
+    html += `<div class="cal-cell${off ? ' off' : ''}${iso === todayIso ? ' today' : ''}${iso === calSelected ? ' sel' : ''}" data-iso="${iso}">
+      <div class="cal-top"><span class="cal-num">${d.getDate()}</span>${info.cycle ? `<span class="cal-cycle">D${info.cycle}</span>` : ''}</div>
+      ${flag}${chips}
+    </div>`;
+  }
+  html += `</div><div class="day-detail" id="calDetail"></div>`;
+  wrap.innerHTML = html;
+
+  document.getElementById('calPrev').onclick = () => { calMonth--; if (calMonth < 0){ calMonth = 11; calYear--; } renderCalendar(); };
+  document.getElementById('calNext').onclick = () => { calMonth++; if (calMonth > 11){ calMonth = 0; calYear++; } renderCalendar(); };
+  document.getElementById('calToday').onclick = () => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); calSelected = localISO(n); renderCalendar(); };
+  wrap.querySelectorAll('.cal-cell[data-iso]').forEach(cell => {
+    cell.onclick = () => { calSelected = cell.dataset.iso; renderCalendar(); };
+  });
+  renderCalDetail();
+}
+
+function renderCalDetail(){
+  const box = document.getElementById('calDetail');
+  if (!box || !calSelected || calSelected.slice(0,7) !== calYear + '-' + String(calMonth+1).padStart(2,'0')) { if (box) box.innerHTML = ''; return; }
+  const d = parseISO(calSelected), info = getDayInfo(calSelected);
+  box.innerHTML = `<h3>${DAY_NAMES[d.getDay()]}, ${d.toLocaleDateString('en-CA', { month:'long', day:'numeric' })}</h3>
+    <div class="badges" style="margin-top:6px;">${dayBadges(info)}</div>
+    <div style="margin-top:12px;">${kidSectionsHTML(info)}</div>`;
 }
 
 // ---------- MEAL PLANNER ----------
@@ -1652,12 +1942,19 @@ document.querySelectorAll('.tab').forEach(btn => {
     document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
     const view = document.getElementById(btn.dataset.view);
     view.style.display = 'block';
+    if (btn.dataset.view === 'todayView') renderToday();
+    if (btn.dataset.view === 'calendarView') renderCalendar();
     if (btn.dataset.view === 'plannerView') renderPlanner();
     if (btn.dataset.view === 'groceryView') renderGrocery();
   };
 });
 
-loadRecipes();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && document.getElementById('todayView').style.display !== 'none') renderToday();
+});
+
+renderToday();
+loadRecipes().then(renderToday);
 </script>
 
 </body>
